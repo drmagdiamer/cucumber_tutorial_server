@@ -1,8 +1,8 @@
 package com.javaInnovation.cucumber.cucumberTestServer.model;
 
-import lombok.*;
-
 import static com.javaInnovation.cucumber.cucumberTestServer.config.GsonConfig.GSON;
+
+import lombok.*;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -10,18 +10,18 @@ import static com.javaInnovation.cucumber.cucumberTestServer.config.GsonConfig.G
 @Setter
 @Builder
 public class Person {
-    private Long id;
-    private String name;
-    private String address;
+  private Long id;
+  private String name;
+  private String address;
 
-    public Person(PersonDao personDao) {
-        this.id = personDao.getId();
-        this.name = personDao.getName();
-        this.address = personDao.getAddress();
-    }
+  public Person(PersonDao personDao) {
+    this.id = personDao.getId();
+    this.name = personDao.getName();
+    this.address = personDao.getAddress();
+  }
 
-    @Override
-    public String toString() {
-        return GSON.toJson(this);
-    }
+  @Override
+  public String toString() {
+    return GSON.toJson(this);
+  }
 }

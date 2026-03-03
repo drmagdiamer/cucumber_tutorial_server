@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class CucumberTestServerApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(CucumberTestServerApplication.class, args);
-	}
-
+  public static void main(String[] args) {
+    SpringApplication.run(CucumberTestServerApplication.class, args);
+  }
 }

@@ -13,20 +13,17 @@ import reactor.core.publisher.Mono;
 @RequestMapping("/public")
 public class MainController {
 
-    @Autowired
-    PersonService personService;
+  @Autowired PersonService personService;
 
-    @GetMapping(value = {"/", ""})
-    public Mono<String> root() {
-        // Return a simple string
-        return Mono.just("Public Root endpoint reached!");
-    }
+  @GetMapping(value = {"/", ""})
+  public Mono<String> root() {
+    // Return a simple string
+    return Mono.just("Public Root endpoint reached!");
+  }
 
-    @PostMapping(value = {"/create", "/create/"})
-    @ResponseStatus(HttpStatus.CREATED)
-    public Mono<Person> createAuction(@RequestBody Person person){
-        return personService.createPerson(person);
-    }
-
-
+  @PostMapping(value = {"/create", "/create/"})
+  @ResponseStatus(HttpStatus.CREATED)
+  public Mono<Person> createAuction(@RequestBody Person person) {
+    return personService.createPerson(person);
+  }
 }
