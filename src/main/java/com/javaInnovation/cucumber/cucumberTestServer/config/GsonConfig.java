@@ -1,0 +1,28 @@
+package com.javaInnovation.cucumber.cucumberTestServer.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+@Configuration
+public class GsonConfig {
+    public static Gson GSON =
+            new GsonBuilder()
+//                    .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+//                    .registerTypeAdapter(LocalTime.class, new LocalTimeAdapter())
+//                    .registerTypeAdapter(Instant.class, new InstantAdapter())
+//                    .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
+                    .setPrettyPrinting()
+                    .create();
+
+    @Bean
+    public Gson gson() {
+        return GSON;
+    }
+}
